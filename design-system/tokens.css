@@ -1,0 +1,88 @@
+/*
+ * Lemmacorp CRM — Design tokens
+ * Base : Twenty UI (ThemeLight, packages/twenty-ui) + thème sombre dérivé.
+ * Toutes les valeurs passent par light-dark() : le thème suit le système,
+ * ou se force avec <html data-theme="light|dark">.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* ── Fonds ─────────────────────────────── */
+  --bg:   light-dark(#ffffff, #171717); /* background.primary : panneaux, cartes, champs */
+  --bg2:  light-dark(#fcfcfc, #1b1b1b); /* background.secondary : survol de ligne, en-têtes de groupe */
+  --bg3:  light-dark(#f1f1f1, #232323); /* background.tertiary : fond d'app, tags neutres, survol */
+  --bg4:  light-dark(#ebebeb, #2b2b2b); /* background.quaternary : élément de nav actif */
+
+  /* ── Bordures ──────────────────────────── */
+  --line:   light-dark(#ebebeb, #2b2b2b); /* border.medium : contours, séparateurs */
+  --line2:  light-dark(#f1f1f1, #222222); /* border.light : grilles de table */
+  --strong: light-dark(#d6d6d6, #3a3a3a); /* border.strong : survol de carte, checkbox */
+
+  /* ── Texte ─────────────────────────────── */
+  --t1: light-dark(#333333, #ebebeb); /* font.primary : titres, valeurs */
+  --t2: light-dark(#666666, #b3b3b3); /* font.secondary : texte courant, icônes */
+  --t3: light-dark(#999999, #818181); /* font.tertiary : libellés, méta */
+  --t4: light-dark(#b3b3b3, #5e5e5e); /* font.light : placeholders, désactivé */
+
+  /* ── Accent ────────────────────────────── */
+  --acc:   light-dark(#4763d6, #7b93f0); /* accent9 / blue9 : actions, focus, sélection */
+  --accbg: light-dark(#eef2fd, #1d2442); /* accent.tertiary : fond sélectionné, tag bleu */
+  --accl:  light-dark(#d4deff, #2c3a74); /* accent.primary : halo de focus */
+  --dang:  light-dark(#d4534f, #f07a76); /* font.danger : retard, suppression */
+
+  /* ── Couleurs de statut (pastilles pleines, texte blanc) ── */
+  --st-lead:    #8f97a6;
+  --st-contact: #0ea5e9;
+  --st-demo:    #8b5cf6;
+  --st-propal:  #f97316;
+  --st-won:     #22c55e;
+  --st-lost:    #ef4444;
+
+  /* ── Priorités (drapeaux ClickUp) ──────── */
+  --pr-urgent: #ef4444;
+  --pr-high:   #f59e0b;
+  --pr-normal: #4763d6;
+  --pr-low:    #a3a3a3;
+
+  /* ── Avatars (ordre de l'équipe) ───────── */
+  --av-1: #4763d6; --av-2: #8b5cf6; --av-3: #16a34a;
+  --av-4: #e11d48; --av-5: #f97316; --av-6: #0ea5e9;
+
+  /* ── Typographie ───────────────────────── */
+  --font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-xs: 11px;  /* sections de nav, compteurs */
+  --fs-sm: 12px;  /* tags, en-têtes de table, méta */
+  --fs-md: 13px;  /* corps — taille de base Twenty */
+  --fs-lg: 15px;  /* titres d'état vide */
+  --fs-xl: 18px;  /* nom d'une fiche */
+  --fs-2xl: 24px; /* chiffres clés */
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600;
+  --lh: 1.5;
+
+  /* ── Espacement (multiplicateur Twenty = 4px) ── */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+
+  /* ── Rayons ────────────────────────────── */
+  --r-xs: 2px; --r-sm: 4px; --r-md: 8px; --r-lg: 16px; --r-pill: 999px;
+
+  /* ── Ombres ────────────────────────────── */
+  --sh-light:  0 2px 4px rgba(0,0,0,.04), 0 0 4px rgba(0,0,0,.08);
+  --sh-strong: 2px 4px 16px rgba(0,0,0,.16), 0 2px 4px rgba(0,0,0,.08);
+
+  /* ── Hauteurs de contrôle ──────────────── */
+  --h-ctrl: 32px;  /* bouton, champ, ligne de table */
+  --h-nav: 30px;   /* élément de nav, onglet de vue */
+  --h-group: 40px; /* en-tête de groupe */
+  --h-header: 48px;/* barre de titre de page */
+
+  /* ── Mouvement ─────────────────────────── */
+  --dur-fast: .15s; /* survols, chevrons */
+  --dur-panel: .2s; /* ouverture du panneau latéral */
+  --ease: ease;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

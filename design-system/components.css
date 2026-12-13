@@ -1,0 +1,179 @@
+/*
+ * Lemmacorp CRM — Composants
+ * Dépend de tokens.css. Les noms de classes sont ceux de l'app (index.html),
+ * pour qu'on puisse passer de la doc au code par une simple recherche.
+ * Fiche de chaque composant : docs/components.md
+ */
+
+/* ── Base ─────────────────────────────────────────── */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--t1);font:var(--fs-md)/var(--lh) var(--font);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accl);outline-offset:1px}
+.scroll{overflow-x:auto}
+
+/* ── Button ─────────────────────────────────────────
+   .btn            secondaire (contour)
+   .btn.pri        principal (accent)
+   .btn.dng        destructif (texte rouge)               */
+.btn{height:var(--h-ctrl);padding:0 10px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--bg);color:var(--t2);font-weight:var(--fw-medium);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--bg3)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.pri:hover{filter:brightness(.93)}
+.btn.dng{color:var(--dang)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ── Icon button ───────────────────────────────────── */
+.ic{width:var(--h-ctrl);height:var(--h-ctrl);border:0;background:none;border-radius:var(--r-sm);cursor:pointer;color:var(--t2);display:grid;place-items:center}
+.ic:hover{background:var(--bg3)}
+
+/* ── Text input / Select / Textarea ───────────────── */
+.in{height:var(--h-ctrl);padding:0 8px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--bg);color:var(--t1);width:100%}
+.in:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accl)}
+textarea.in{height:auto;min-height:64px;padding:8px;resize:vertical}
+@media(max-width:600px){.in{font-size:16px}} /* évite le zoom iOS */
+
+/* ── Tag (étiquette douce) ─────────────────────────
+   .tg  + .s sky | .p purple | .o orange | .gr green | .r red | .b blue */
+.tg{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:var(--r-sm);font-size:var(--fs-sm);font-weight:var(--fw-medium);white-space:nowrap;background:var(--bg3);color:var(--t2)}
+.tg.s{background:light-dark(#e1f3fe,#0c3247);color:light-dark(#0b6a9c,#8fd3f7)}
+.tg.p{background:light-dark(#efe9fe,#2c1f52);color:light-dark(#6a3fd4,#c4b2fa)}
+.tg.o{background:light-dark(#feeedf,#43260f);color:light-dark(#b55210,#fbb27a)}
+.tg.gr{background:light-dark(#e3f6e8,#123d22);color:light-dark(#1e7a3e,#8be0a8)}
+.tg.r{background:light-dark(#fde8e8,#481a1a);color:light-dark(#b42b2b,#f7a0a0)}
+.tg.b{background:var(--accbg);color:var(--acc)}
+
+/* ── Status pill (pastille pleine, façon ClickUp) ──
+   <span class="st" style="--c:var(--st-demo)">Démo</span>  */
+.st{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:var(--r-sm);color:#fff;font-weight:var(--fw-semibold);font-size:var(--fs-sm);background:var(--c)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:var(--r-pill);margin-right:8px;vertical-align:middle}
+
+/* ── Priority flag ─────────────────────────────────── */
+.flag{display:inline-flex;align-items:center;gap:5px;color:var(--t2)}
+.flag svg{width:13px;height:13px}
+
+/* ── Avatar ────────────────────────────────────────
+   .av rond (personne) · .av.sq carré (entreprise)  */
+.av{width:20px;height:20px;border-radius:var(--r-pill);display:inline-grid;place-items:center;font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:#fff;flex:none;vertical-align:middle}
+.av.sq{border-radius:var(--r-sm)}
+.av.lg{width:40px;height:40px;border-radius:var(--r-md);font-size:16px}
+
+/* ── Checkbox ──────────────────────────────────────── */
+.ck{appearance:none;width:16px;height:16px;border:1.5px solid var(--strong);border-radius:var(--r-sm);margin:0;cursor:pointer;flex:none;display:grid;place-items:center}
+.ck:checked{background:var(--acc);border-color:var(--acc)}
+.ck:checked::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+
+/* ── App shell : sidebar + pane ────────────────────── */
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;background:var(--bg3)}
+aside{padding:12px 8px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow:auto}
+.ws{display:flex;align-items:center;gap:8px;padding:6px 8px 14px;font-weight:var(--fw-semibold)}
+.sec{font-size:var(--fs-xs);font-weight:var(--fw-medium);color:var(--t3);padding:14px 8px 4px}
+.nv{display:flex;align-items:center;gap:8px;height:var(--h-nav);padding:0 8px;border-radius:var(--r-sm);color:var(--t2);text-decoration:none;font-weight:var(--fw-medium)}
+.nv:hover{background:var(--bg4)}.nv.on{background:var(--bg4);color:var(--t1)}
+.nv svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+.nv em{margin-left:auto;font-style:normal;color:var(--t3);font-size:var(--fs-sm)}
+.pane{margin:8px 8px 8px 0;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);display:flex;flex-direction:column;min-height:calc(100vh - 16px)}
+@media(max-width:820px){.app{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;overflow-x:auto;border-bottom:1px solid var(--line);padding:6px}.sec{display:none}.nv{flex:none}.pane{margin:0;border-radius:0;border-inline:0}}
+
+/* ── Page header + View bar (onglets de vue) ───────── */
+.hd{display:flex;align-items:center;gap:8px;padding:0 12px;height:var(--h-header);border-bottom:1px solid var(--line)}
+.hd h1{margin:0;font-size:var(--fs-md);font-weight:var(--fw-semibold);display:flex;align-items:center;gap:8px}
+.vb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 12px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tab{height:var(--h-nav);padding:0 10px;border:0;background:none;border-radius:var(--r-sm);color:var(--t3);font-weight:var(--fw-medium);cursor:pointer;display:inline-flex;align-items:center;gap:6px;position:relative}
+.tab:hover{background:var(--bg3);color:var(--t2)}
+.tab.on{color:var(--t1)}.tab.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-7px;height:1px;background:var(--t1)}
+.tab svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* ── Table (grille Twenty) ─────────────────────────── */
+table.t{width:100%;border-collapse:collapse}
+.t th,.t td{text-align:left;padding:0 8px;height:var(--h-ctrl);border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.t th{font-weight:var(--fw-medium);color:var(--t3);border-bottom-color:var(--line);font-size:var(--fs-sm)}
+.t th:last-child,.t td:last-child{border-right:0}
+.t tbody tr{cursor:pointer}.t tbody tr:hover{background:var(--bg2)}
+.t .n{text-align:right;font-variant-numeric:tabular-nums}
+/* .stack : sur mobile chaque ligne devient une fiche étiquetée (data-l) */
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;height:auto;border:0;padding:2px 10px;padding-inline-start:8em;white-space:normal;max-width:none;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--t3)}.stack td:empty{display:none}}
+
+/* ── Group (liste groupée ClickUp, repliable) ──────── */
+.grp{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.gh{display:flex;align-items:center;gap:8px;width:100%;height:var(--h-group);padding:0 10px;border:0;background:var(--bg2);cursor:pointer;text-align:left}
+.gh svg{width:14px;height:14px;stroke:var(--t3);fill:none;stroke-width:2;transition:transform var(--dur-fast)}
+.gh.shut svg{transform:rotate(-90deg)}
+.gh .cnt{color:var(--t3)}.gh .sum{margin-left:auto;color:var(--t2);font-variant-numeric:tabular-nums}
+.addrow{display:block;width:100%;height:var(--h-ctrl);padding:0 10px;border:0;background:none;color:var(--t3);text-align:left;cursor:pointer}
+.addrow:hover{background:var(--bg2);color:var(--t2)}
+
+/* ── Kanban ────────────────────────────────────────── */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:8px;overflow-x:auto;padding-bottom:6px;align-items:start}
+.col{background:var(--bg2);border-radius:var(--r-md);padding:6px;display:flex;flex-direction:column;gap:6px;min-height:300px}
+.col.over{background:var(--accbg);outline:1px dashed var(--acc)}
+.colh{display:flex;align-items:center;gap:8px;padding:4px}.colh em{font-style:normal;color:var(--t3)}.colh .sum{margin-left:auto;color:var(--t3);font-size:var(--fs-sm)}
+.kc{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;display:grid;gap:6px;text-align:left;width:100%;cursor:grab;box-shadow:var(--sh-light)}
+.kc:hover{border-color:var(--strong)}
+.kc h3{margin:0;font-size:var(--fs-md);font-weight:var(--fw-semibold);display:flex;align-items:center;gap:6px}
+.kc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:var(--fs-sm)}
+.kc dt{color:var(--t3)}.kc dd{margin:0;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── Calendar (mois) ───────────────────────────────── */
+.cal{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.calh{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cg .dn{padding:6px 8px;font-size:var(--fs-xs);color:var(--t3);border-bottom:1px solid var(--line)}
+.cd{min-height:96px;padding:4px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);display:flex;flex-direction:column;gap:3px}
+.cd:nth-child(7n){border-right:0}.cd.out{background:var(--bg2)}.cd.out .num{color:var(--t4)}
+.cd .num{font-size:var(--fs-sm);color:var(--t2);padding:2px 4px}
+.cd.today .num{background:var(--acc);color:#fff;border-radius:var(--r-pill);width:22px;height:22px;display:grid;place-items:center;padding:0}
+.ev{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--c);background:var(--bg3);border-radius:3px;padding:2px 6px;font-size:11.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev:hover{background:var(--bg4)}.ev.done{opacity:.5;text-decoration:line-through}
+
+/* ── Side panel (fiche d'un enregistrement) ────────── */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.07);display:none;z-index:20}
+.side{position:fixed;top:8px;right:8px;bottom:8px;width:min(520px,calc(100% - 16px));background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-strong);z-index:21;transform:translateX(110%);transition:transform var(--dur-panel) var(--ease);display:flex;flex-direction:column;overflow:hidden}
+.open .scrim{display:block}.open .side{transform:none}
+.sh{display:flex;align-items:center;gap:6px;height:44px;padding:0 8px 0 14px;border-bottom:1px solid var(--line);color:var(--t3)}
+.sb{overflow:auto;flex:1;padding:16px 20px 24px;display:grid;gap:18px;align-content:start}
+
+/* ── Field row (libellé / valeur éditable sur place) ── */
+.fields{display:grid;gap:2px}
+.fd{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);align-items:center;gap:8px;min-height:var(--h-ctrl)}
+.fd label{color:var(--t3)}
+.fd .v{border:1px solid transparent;background:none;border-radius:var(--r-sm);height:30px;padding:0 6px;width:100%;color:var(--t1)}
+.fd .v:hover{background:var(--bg3)}.fd .v:focus{outline:none;border-color:var(--acc);background:var(--bg)}
+.fd .v::placeholder{color:var(--t4)}
+
+/* ── Subtask row ───────────────────────────────────── */
+.sk{display:flex;align-items:center;gap:8px;min-height:var(--h-ctrl);padding:0 4px;border-radius:var(--r-sm)}
+.sk:hover{background:var(--bg2)}
+.sk input[type=text]{flex:1;border:0;background:none;height:28px}.sk input[type=text]:focus{outline:none}
+.sk.done input[type=text]{text-decoration:line-through;color:var(--t3)}
+.sk input[type=date]{border:0;background:none;color:var(--t3);font-size:var(--fs-sm);width:8.5em}
+
+/* ── Task row (vue Tâches) ─────────────────────────── */
+.tk{display:flex;align-items:center;gap:10px;padding:0 10px;min-height:40px;border-bottom:1px solid var(--line2)}
+.tk:last-child{border-bottom:0}.tk:hover{background:var(--bg2)}
+.tk .tt{flex:1;cursor:pointer;padding:8px 0}.tk .tt.done{text-decoration:line-through;color:var(--t3)}
+
+/* ── Timeline (fil d'activité) ─────────────────────── */
+.tl{display:grid;border-left:1px solid var(--line);margin-left:6px;padding-left:14px}
+.tl p{margin:0;padding:6px 0;position:relative}
+.tl p::before{content:"";position:absolute;left:-18px;top:12px;width:7px;height:7px;border-radius:var(--r-pill);background:var(--strong)}
+.tl time{display:block;font-size:var(--fs-xs);color:var(--t3)}
+
+/* ── KPI tile + Bar row ────────────────────────────── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.kpi{border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+.kpi small{display:block;color:var(--t3);font-weight:var(--fw-medium)}
+.kpi b{display:block;font-size:var(--fs-2xl);line-height:32px;font-weight:var(--fw-semibold);margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:var(--fs-sm);color:var(--t3)}
+.panel{border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+.panel h2{margin:0 0 10px;font-size:var(--fs-md);font-weight:var(--fw-semibold)}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:4px 0}
+.track{height:8px;border-radius:var(--r-sm);background:var(--bg3);overflow:hidden}
+.fill{height:100%;border-radius:var(--r-sm);background:var(--acc)}
+
+/* ── Empty state + Banner ──────────────────────────── */
+.empty{padding:48px 20px;text-align:center;color:var(--t3);display:grid;gap:10px;justify-items:center;border:1px dashed var(--strong);border-radius:var(--r-md)}
+.banner{padding:10px 12px;border-radius:var(--r-md);background:light-dark(#fff8e6,#2e2410);border:1px solid light-dark(#f5dca0,#5a4618);color:light-dark(#7a5a00,#f2cf78)}
+
+/* ── États communs ─────────────────────────────────── */
+.late{color:var(--dang)}

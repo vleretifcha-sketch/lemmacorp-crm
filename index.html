@@ -321,7 +321,7 @@ function vTasks(L){
   ${shut?"":g.map(x=>`<div class="tk"><input type="checkbox" class="ck" ${x.done?"checked":""} data-tk="${esc(x.id)}" data-deal="${esc(x.d.id)}" aria-label="Terminer ${esc(x.x)}"><span class="tt ${x.done?"done":""}" data-id="${esc(x.d.id)}">${esc(x.x)} <span style="color:var(--t3)">· ${esc(x.d.name)}</span></span>${av(x.d.owner)}<span style="width:5.5em;text-align:right;font-size:12px" class="${!x.done&&x.due&&x.due<t?"late":""}">${x.due?fdate(x.due):""}</span></div>`).join("")}</div>`}).join("");
   return out||`<div class="empty">Aucune tâche. Ouvrez une opportunité pour en ajouter.</div>`;
 }
-function bars(rows,max){return rows.map(([n,v,c])=>`<div class="row"><span>${esc(n)}</span><div class="track"><div class="fill" style="width:${max?Math.max(2,v/max*100):0}%;${c?"background:"+c:""}"></div></div><b>${eur(v)}</b></div>`).join("")}
+function bars(rows,max){return rows.map(([n,v,c])=>`<div class="row"><span>${esc(n)}</span><div class="track"><div class="fill" style="width:${max&&v?Math.max(2,v/max*100):0}%;${c?"background:"+c:""}"></div></div><b>${eur(v)}</b></div>`).join("")}
 function vDash(){
   const D=S.deals,won=D.filter(d=>d.stage==="won"),ca=won.reduce((a,d)=>a+(+d.value||0),0);
   const open=D.filter(d=>!["won","lost"].includes(d.stage)),w=open.reduce((a,d)=>a+(+d.value||0)*PROB[d.stage],0);

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lemmacorp CRM — Design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+body{background:var(--bg3)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header.top h1{margin:0;font-size:24px;font-weight:600;flex:1}
+header.top p{margin:0;color:var(--t2);flex-basis:100%}
+nav.toc{display:flex;gap:4px;flex-wrap:wrap;position:sticky;top:0;z-index:4;background:var(--bg3);padding:8px 0}
+nav.toc a{color:var(--t2);text-decoration:none;padding:4px 8px;border-radius:4px;font-weight:500}nav.toc a:hover{background:var(--bg4)}
+section.blk{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:16px;scroll-margin-top:56px}
+section.blk>h2{margin:0;font-size:16px;font-weight:600}
+section.blk>p{margin:-8px 0 0;color:var(--t2);max-width:70ch}
+.demo{border:1px dashed var(--line);border-radius:8px;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.demo.col1{display:grid}
+pre{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--t2)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sw div{border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:12px}
+.sw i{display:block;height:44px;border-bottom:1px solid var(--line)}
+.sw span{display:block;padding:6px 8px}.sw code{color:var(--t3)}
+.ty{display:grid;gap:8px}.ty div{display:flex;align-items:baseline;gap:16px}.ty code{width:120px;flex:none;color:var(--t3);font-size:12px}
+.boxes{display:flex;flex-wrap:wrap;gap:16px;align-items:end}.boxes div{display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--t3)}
+.boxes i{display:block;background:var(--accbg);border:1px solid var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Lemmacorp CRM — Design system</h1>
+    <select class="in" id="theme" style="width:auto" aria-label="Thème"><option value="">Thème du système</option><option value="light">Clair</option><option value="dark">Sombre</option></select>
+    <p>Base Twenty UI (Inter, gris neutres, accent bleu), mécaniques de vues ClickUp. Chaque bloc montre le composant rendu, puis l'appel JS qui le produit.</p>
+  </header>
+  <nav class="toc"><a href="#couleurs">Couleurs</a><a href="#typo">Typographie</a><a href="#formes">Espace, rayons, ombres</a><a href="#atomes">Atomes</a><a href="#liste">Liste groupée</a><a href="#table">Table</a><a href="#kanban">Kanban</a><a href="#calendrier">Calendrier</a><a href="#fiche">Fiche</a><a href="#pilotage">Pilotage</a><a href="#etats">États</a></nav>
+
+  <section class="blk" id="couleurs"><h2>Couleurs</h2><p>Chaque token a une valeur claire et une sombre (light-dark). Les couleurs de statut et de priorité sont fixes, sur fond plein avec texte blanc.</p><div id="sw"></div></section>
+
+  <section class="blk" id="typo"><h2>Typographie</h2><p>Inter, base 13px comme Twenty. Trois graisses seulement : 400, 500, 600.</p>
+    <div class="ty">
+      <div><code>2xl · 24 / 600</code><span style="font-size:24px;font-weight:600">128 400 €</span></div>
+      <div><code>xl · 18 / 600</code><span style="font-size:18px;font-weight:600">Orthodontie du Parc</span></div>
+      <div><code>lg · 15 / 600</code><span style="font-size:15px;font-weight:600">Aucune opportunité pour l'instant</span></div>
+      <div><code>md · 13 / 400</code><span>Texte courant, valeurs de champs, lignes de table.</span></div>
+      <div><code>md · 13 / 500</code><span style="font-weight:500">Navigation, boutons, onglets</span></div>
+      <div><code>sm · 12 / 500</code><span style="font-size:12px;font-weight:500;color:var(--t3)">En-têtes de table, tags</span></div>
+      <div><code>xs · 11 / 500</code><span style="font-size:11px;font-weight:500;color:var(--t3)">Sections de nav, compteurs</span></div>
+    </div></section>
+
+  <section class="blk" id="formes"><h2>Espace, rayons, ombres</h2><p>Grille de 4px. Rayon 4px pour les contrôles, 8px pour les conteneurs. Deux ombres : légère (cartes), forte (panneau latéral).</p>
+    <div class="boxes" id="sp"></div>
+    <div class="boxes"><div><i style="width:64px;height:40px;border-radius:2px"></i>xs 2</div><div><i style="width:64px;height:40px;border-radius:4px"></i>sm 4</div><div><i style="width:64px;height:40px;border-radius:8px"></i>md 8</div><div><i style="width:64px;height:40px;border-radius:16px"></i>lg 16</div><div><i style="width:40px;height:40px;border-radius:999px"></i>pill</div></div>
+    <div class="boxes"><div><i style="width:140px;height:60px;background:var(--bg);border-color:var(--line);box-shadow:var(--sh-light);border-radius:4px"></i>--sh-light</div><div><i style="width:140px;height:60px;background:var(--bg);border-color:var(--line);box-shadow:var(--sh-strong);border-radius:8px"></i>--sh-strong</div></div>
+  </section>
+
+  <section class="blk" id="atomes"><h2>Atomes</h2><p>Boutons, champs, tags, statuts, priorités, avatars, cases à cocher.</p>
+    <div class="demo" id="d-atoms"></div>
+    <pre>button("Nouveau", { variant: "pri" })   tag("Relais", "b")   statusPill("demo")   statusTag("won")
+priorityFlag("urgent")   avatar("Val", team)   companyLogo("Dental Care")   checkbox(true)   dueDate("2026-12-01")</pre>
+  </section>
+
+  <section class="blk" id="liste"><h2>Liste groupée (vue ClickUp)</h2><p>Un groupe par statut, repliable, avec compteur et total. Ligne « + Ajouter » qui crée l'élément directement dans ce statut.</p><div id="d-list"></div>
+    <pre>groupHeader({ key: "propal", title: statusPill("propal"), count: 2, sum: eur(12000) })
++ table(cols, rows) + addRow("Ajouter une opportunité", 'data-new="propal"')</pre></section>
+
+  <section class="blk" id="table"><h2>Table (vue Twenty)</h2><p>Grille fine, une ligne = un enregistrement, clic = fiche. Sous 600px chaque ligne devient une carte étiquetée.</p><div id="d-table"></div></section>
+
+  <section class="blk" id="kanban"><h2>Kanban</h2><p>Une colonne par statut, cartes glissables. La colonne survolée passe en fond accent pointillé.</p><div id="d-board"></div>
+    <pre>kanbanCard({ id, title, fields: [["Valeur", eur(v)], ["Commercial", avatar(o, team) + o], ["Priorité", priorityFlag(p)]] })</pre></section>
+
+  <section class="blk" id="calendrier"><h2>Calendrier</h2><p>Mois complet, semaine commençant le lundi. Chaque événement porte la couleur du statut de son opportunité.</p><div id="d-cal"></div>
+    <pre>monthCalendar(2026, 11, [{ date: "2026-12-15", label: "Démo · Orthodontie du Parc", color: "var(--st-demo)", id }])</pre></section>
+
+  <section class="blk" id="fiche"><h2>Fiche (panneau latéral)</h2><p>Champs éditables sur place, sous-tâches, fil d'activité. Enregistrement automatique à la sortie de chaque champ.</p>
+    <div style="max-width:520px;border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh-strong);overflow:hidden"><div class="sh"><span>Opportunités</span><span style="flex:1"></span><button class="btn dng" type="button">Supprimer</button><button class="ic" type="button" aria-label="Fermer">×</button></div><div class="sb" id="d-side"></div></div>
+    <pre>fieldRow("Statut", `&lt;select class="v"&gt;…&lt;/select&gt;`)   subtaskRow({ x, due, done }, i)   timeline(notes)</pre></section>
+
+  <section class="blk" id="pilotage"><h2>Pilotage</h2><p>Chiffres clés et barres horizontales. Les barres sont du HTML avec une largeur en %, pas une librairie.</p><div id="d-kpi"></div></section>
+
+  <section class="blk" id="etats"><h2>États</h2><p>État vide avec action, et bandeau d'information.</p><div class="demo col1" id="d-states"></div></section>
+</div>
+
+<script type="module">
+import * as C from "./components.js";
+import { STAGES, PRIORITIES } from "./config.js";
+const $ = s => document.querySelector(s);
+const team = ["Val", "Associé 2", "Associé 3", "Associé 4"];
+
+$("#theme").onchange = e => e.target.value ? document.documentElement.dataset.theme = e.target.value : delete document.documentElement.dataset.theme;
+
+const groups = [
+  ["Fonds", ["--bg", "--bg2", "--bg3", "--bg4"]], ["Bordures", ["--line", "--line2", "--strong"]],
+  ["Texte", ["--t1", "--t2", "--t3", "--t4"]], ["Accent", ["--acc", "--accbg", "--accl", "--dang"]],
+  ["Statuts", STAGES.map(s => "--st-" + s.key)], ["Priorités", PRIORITIES.map(p => "--pr-" + p.key)], ["Avatars", [1, 2, 3, 4, 5, 6].map(i => "--av-" + i)]];
+$("#sw").innerHTML = groups.map(([n, list]) => `<h3 style="margin:8px 0 6px;font-size:13px;font-weight:600">${n}</h3><div class="sw">${list.map(v => `<div><i style="background:var(${v})"></i><span>${v}<br><code>${getComputedStyle(document.documentElement).getPropertyValue(v).trim()}</code></span></div>`).join("")}</div>`).join("");
+$("#sp").innerHTML = [4, 8, 12, 16, 20, 24].map((v, i) => `<div><i style="width:${v}px;height:${v}px"></i>sp-${i + 1} · ${v}</div>`).join("");
+
+$("#d-atoms").innerHTML = [C.button("Nouveau", { variant: "pri" }), C.button("Annuler"), C.button("Supprimer", { variant: "dng" }),
+  `<input class="in" style="width:200px" placeholder="Rechercher…">`, `<select class="in" style="width:160px"><option>Tous les produits</option></select>`,
+  C.tag("Relais", "b"), ...["", "s", "p", "o", "gr", "r"].map((t, i) => C.tag(["Gris", "Sky", "Purple", "Orange", "Green", "Red"][i], t)),
+  ...STAGES.map(s => C.statusPill(s.key)), ...PRIORITIES.map(p => C.priorityFlag(p.key)),
+  ...team.map(t => C.avatar(t, team)), C.companyLogo("Dental Care"), C.companyLogo("Orthodontie", "lg"),
+  C.checkbox(false, 'aria-label="Exemple"'), C.checkbox(true, 'aria-label="Exemple"'), "Échéance : " + C.dueDate("2026-01-05"), "· " + C.dueDate("2099-01-05")].join("");
+
+const rows = [
+  { id: "1", name: "Studio Pilates Atlantique", contact: "Léa Moreau", owner: "Val", date: "2026-12-12", priority: "high", product: "Produit 2", value: 3600, stage: "propal" },
+  { id: "2", name: "Dental Care Angers", contact: "Dr Paul Simon", owner: "Associé 3", date: "2099-12-18", priority: "urgent", product: "Relais", value: 8400, stage: "propal" }];
+const cols = [
+  { label: "Nom", cell: r => C.statusDot(r.stage) + C.esc(r.name) + `<small style="color:var(--t3);margin-left:6px">${C.esc(r.contact)}</small>` },
+  { label: "Commercial", cell: r => C.avatar(r.owner, team) + " " + C.esc(r.owner) }, { label: "Échéance", cell: r => C.dueDate(r.date) },
+  { label: "Priorité", cell: r => C.priorityFlag(r.priority) }, { label: "Produit", cell: r => C.tag(r.product, "b") }, { label: "Valeur", num: true, cell: r => C.eur(r.value) }];
+$("#d-list").innerHTML = `<div class="grp">${C.groupHeader({ key: "propal", title: C.statusPill("propal"), count: 2, sum: C.eur(12000) })}${C.table(cols, rows)}${C.addRow("Ajouter une opportunité")}</div>
+<div class="grp" style="margin-top:8px">${C.groupHeader({ key: "won", title: C.statusPill("won"), count: 2, sum: C.eur(18000), shut: true })}</div>`;
+$("#d-table").innerHTML = `<div style="border:1px solid var(--line);border-radius:8px">${C.table([{ label: "Nom", cell: r => C.esc(r.name) }, { label: "Statut", cell: r => C.statusTag(r.stage) }, { label: "Contact", cell: r => C.esc(r.contact) }, { label: "Produit", cell: r => C.tag(r.product, "b") }, { label: "Valeur", num: true, cell: r => C.eur(r.value) }], rows)}</div>`;
+
+$("#d-board").innerHTML = `<div class="board">${STAGES.slice(1, 4).map(s => `<div class="col" style="min-height:0"><div class="colh">${C.tag(s.label, s.tag)}<em>1</em><span class="sum">${C.eur(4800)}</span></div>${C.kanbanCard({ id: s.key, title: rows[0].name, fields: [["Valeur", C.eur(3600)], ["Commercial", C.avatar("Val", team) + " Val"], ["Priorité", C.priorityFlag("high")]] })}${C.addRow("Nouveau")}</div>`).join("")}</div>`;
+
+const n = new Date(), y = n.getFullYear(), m = n.getMonth(), d = k => C.ymd(new Date(y, m, k));
+$("#d-cal").innerHTML = C.monthCalendar(y, m, [{ date: d(3), label: "Premier appel · Lumière", color: "var(--st-lead)", id: "a" }, { date: d(9), label: "Démo · Orthodontie", color: "var(--st-demo)", id: "b" }, { date: d(9), label: "Devis · Dental Care", color: "var(--st-propal)", id: "c", done: true }, { date: d(17), label: "Relance · Pilates", color: "var(--st-propal)", id: "d" }]);
+
+$("#d-side").innerHTML = `<div style="display:flex;align-items:center;gap:10px">${C.companyLogo("Orthodontie du Parc", "lg")}<span style="font-size:18px;font-weight:600">Orthodontie du Parc</span></div>
+<div class="fields">${C.fieldRow("Statut", `<select class="v">${STAGES.map(s => `<option ${s.key === "demo" ? "selected" : ""}>${s.label}</option>`).join("")}</select>`)}${C.fieldRow("Priorité", `<select class="v">${PRIORITIES.map(p => `<option>${p.label}</option>`).join("")}</select>`)}${C.fieldRow("Valeur annuelle", `<input class="v" type="number" value="9600">`)}${C.fieldRow("Contact", `<input class="v" value="Dr Sarah Petit">`)}${C.fieldRow("E-mail", `<input class="v" placeholder="Vide">`)}</div>
+<div><h4 style="margin:0 0 8px;font-size:13px">Tâches <span style="color:var(--t3);font-weight:400">1/2</span></h4>${C.subtaskRow({ x: "Démo en visio", due: "2026-12-16", done: true }, 0)}${C.subtaskRow({ x: "Envoyer le devis", due: "2026-12-20", done: false }, 1)}</div>
+<div><h4 style="margin:0 0 8px;font-size:13px">Activité</h4>${C.timeline([{ t: Date.now() - 864e5 * 3, x: "Opportunité créée" }, { t: Date.now() - 864e5, x: "Statut : Contacté → Démo" }, { t: Date.now(), x: "Démo calée jeudi, intéressée par Relais pour 2 cabinets." }])}</div>`;
+
+$("#d-kpi").innerHTML = `<div class="kpis">${C.kpi("CA signé (annuel)", C.eur(18000), "2 clients gagnés")}${C.kpi("Pipeline pondéré", C.eur(15840), "6 opportunités ouvertes")}${C.kpi("Taux de closing", "67 %", "2 sur 3 clôturées")}</div>
+<div class="panel" style="margin-top:8px"><h2>CA signé par produit</h2>${C.barRows([["Relais", 12000, "var(--av-1)"], ["Produit 2", 6000, "var(--av-2)"], ["Produit 3", 0, "var(--av-3)"]])}</div>`;
+
+$("#d-states").innerHTML = C.emptyState("Aucune opportunité pour l'instant", "Créez la première, ou chargez un jeu d'exemple.", C.button("+ Nouvelle opportunité", { variant: "pri" }) + C.button("Charger un exemple")) + `<div class="banner">Mode démo : données d'exemple, rien n'est enregistré.</div>`;
+</script>
+</body>
+</html>
